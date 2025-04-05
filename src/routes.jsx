@@ -1,0 +1,162 @@
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import PropTypes from "prop-types";
+
+// Layout Components
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
+import DashboardLayout from "./layouts/DashboardLayout";
+
+// Auth Components
+import AuthLayout from "./pages/Authentication/AuthLayout";
+import Login from "./components/AuthComponents/Login";
+import SignUp from "./components/AuthComponents/Signup";
+import ForgotPass from "./components/AuthComponents/ForgotPass";
+import Verification from "./components/AuthComponents/Verfication";
+import SetPass from "./components/AuthComponents/SetPass";
+import Create from "./components/AuthComponents/Create";
+
+// Page Components
+import Home from "./pages/Home";
+import Fund from "./pages/Fund";
+import About from "./pages/About";
+import Features from "./pages/Features";
+import Resources from "./pages/Resources";
+import Contact from "./pages/Contact";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Terms from "./pages/Terms";
+import Partner from "./pages/Partner";
+import Cookies from "./pages/Cookies";
+import BlogPost from "./pages/BlogPost";
+import Pricing from "./pages/Pricing";
+import Dashboard from "./pages/Dashboard";
+import Jobs from "./pages/Jobs";
+import CreateJob from "./pages/CreateJob";
+import Calender from "./pages/Calender";
+import HiringPipeline from "./pages/HiringPipeline";
+import Calender2 from "./pages/Calender2";
+import AiAnalysis from "./pages/AiAnalysis";
+import Chat from "./pages/Chat";
+// import CondidateChat from "./pages/CondidateChat";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import Support from "./pages/Support";
+// import ChatLayout from "./pages/ChatLayout";
+import CandidateEmails from "./pages/CandidateEmails";
+import CandidateChat from "./pages/CandidateChat";
+import Notfication from "./pages/Notfication";
+import JobDescription from "./pages/JobDescription";
+import SalaryJob from "./pages/SalaryJob";
+import HiringJob from "./pages/HiringJob";
+import EditJob from "./pages/EditJob";
+import { CandidateProfile } from "./pages/CandidateProfile";
+
+// Protected routes that should not show navbar and footer
+const PROTECTED_ROUTES = [
+  "/auth",
+  "/dashboard",
+  "/jobs",
+  "/edit_job",
+  "/create_jobs",
+  "/job_description",
+  "/salary_job",
+  "/hiring_job",
+  "/HiringPipeline",
+  "/calender2",
+  "/ai_analysis",
+  "/chat",
+  "/candidate_emails",
+  "/candidate_chat",
+  "/profile",
+  "/candidate_profile",
+  "/calender",
+  "/settings",
+  "/support",
+  "/notfications",
+];
+
+// Create a layout that conditionally renders Navbar and Footer
+const Layout = ({ children }) => {
+  const location = useLocation();
+  const hideNavbarFooter = PROTECTED_ROUTES.some((route) =>
+    location.pathname.startsWith(route)
+  );
+
+  return (
+    <>
+      {!hideNavbarFooter && <Navbar />}
+      {children}
+      {!hideNavbarFooter && <Footer />}
+    </>
+  );
+};
+
+Layout.propTypes = {
+  children: PropTypes.node.isRequired,
+};
+
+const AppRoutes = () => {
+  return (
+    <Router>
+      <ScrollToTop />
+      <Layout>
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacypolicy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/cookies" element={<Cookies />} />
+          <Route path="/partner" element={<Partner />} />
+          <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="/fund" element={<Fund />} />
+          <Route path="/pricing" element={<Pricing />} />
+
+          {/* Auth Routes */}
+          <Route path="/auth/*" element={<AuthLayout />}>
+            <Route path="login/:type" element={<Login />} />
+            <Route path="signup/:type" element={<SignUp />} />
+            <Route path="forgot-password/:type" element={<ForgotPass />} />
+            <Route path="verify/:id" element={<Verification />} />
+            <Route path="set-password/:type" element={<SetPass />} />
+            <Route path="create/:type" element={<Create />} />
+          </Route>
+
+          {/* Protected Routes */}
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/jobs" element={<Jobs />} />
+            <Route path="/edit_job" element={<EditJob />} />
+            <Route path="/create_jobs" element={<CreateJob />} />
+            <Route path="/job_description" element={<JobDescription />} />
+            <Route path="/salary_job" element={<SalaryJob />} />
+            <Route path="/hiring_job" element={<HiringJob />} />
+            <Route path="/candidate_profile" element={<CandidateProfile />} />
+
+            <Route path="/HiringPipeline" element={<HiringPipeline />} />
+            <Route path="/calender" element={<Calender />} />
+            <Route path="/calender2" element={<Calender2 />} />
+            <Route path="/ai_analysis" element={<AiAnalysis />} />
+            <Route path="/chat" element={<Chat />} />
+            <Route path="/candidate_chat" element={<CandidateChat />} />
+            <Route path="/candidate_emails" element={<CandidateEmails />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/support" element={<Support />} />
+            <Route path="/notfications" element={<Notfication />} />
+          </Route>
+        </Routes>
+      </Layout>
+    </Router>
+  );
+};
+
+export default AppRoutes;

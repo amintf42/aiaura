@@ -1,0 +1,18 @@
+@import "tailwindcss";
+:root {
+  background-color: #102742;
+  color: white;
+}
+
+/* * {
+  border: 1px solid red;
+} */
+
+button {
+  /* box-shadow: 1px 5px 5px 5px rgba(34, 36, 38, 0.15); */
+  transition: all 0.5s;
+}
+
+button:active {
+  box-shadow: none;
+}
