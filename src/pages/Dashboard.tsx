@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from "react";
 
+// import StateCard from "../components/common/StateCard";
+import StatCard from "../components/common/StateCard";
+
 const Dashboard = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [stats, setStats] = useState({
     activeJobs: { count: 2420, change: 40 },
     shortlisted: { count: 1210, change: -10 },
-    timeToHire: { weeks: 2, change: 20 },
+    timeToHire: { count: 2, change: 20 },
   });
 
   const [scheduledInterviews, setScheduledInterviews] = useState([
@@ -60,59 +63,6 @@ const Dashboard = () => {
     // Here you would typically fetch data from your API
     // For now using static data
   }, []);
-
-  interface StatCardProps {
-    title: string;
-    count: number | string; // count می‌تونه عدد یا رشته باشه
-    change: number;
-    trend: string;
-  }
-
-  const StatCard: React.FC<StatCardProps> = ({
-    title,
-    count,
-    change,
-    trend,
-  }) => (
-    <div className="bg-white  rounded-xl border border-gray-200 flex flex-col">
-      <div className="bg-gray-50 py-3 px-5">
-        <h3 className="text-md font-semibold text-gray-900">{title}</h3>
-      </div>
-      <div className="flex  items-center px-5 py-3 gap-8 border-t border-gray-200 rounded-md">
-        <p className="text-3xl font-semibold text-gray-900">
-          {typeof count === "number"
-            ? count.toLocaleString()
-            : `${count} Weeks`}
-        </p>
-        <div
-          className={` flex text-sm ${
-            change >= 0 ? "text-emerald-600" : "text-red-600"
-          }`}
-        >
-          <span>
-            {change >= 0 ? "↑" : "↓"} {Math.abs(change)}%
-          </span>
-          <span className="text-gray-600 ml-1">vs last month</span>
-        </div>
-      </div>
-      <div className="my-4  h-[60px] w-full">
-        <svg className="w-full h-full" viewBox="0 0 200 60" fill="none">
-          <path
-            d={trend}
-            stroke={
-              typeof count === "string"
-                ? "#FF6A00"
-                : change >= 0
-                ? "#19BFB7"
-                : "#FF6B6B"
-            }
-            strokeWidth="2"
-            fill="none"
-          />
-        </svg>
-      </div>
-    </div>
-  );
 
   return (
     <div className="lg:p-6">
@@ -200,9 +150,10 @@ const Dashboard = () => {
         />
         <StatCard
           title="Avg. time to hire"
-          count={stats.timeToHire.weeks ? `${stats.timeToHire.weeks}` : "N/A"}
+          count={stats.timeToHire.count}
           change={stats.timeToHire.change}
           trend="M0 30L20 25L40 35L60 30L80 40L100 35L120 45L140 40L160 50L180 45L200 55"
+          suffix="Weeks"
         />
       </div>
 

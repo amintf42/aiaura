@@ -55,6 +55,8 @@ import SalaryJob from "./pages/SalaryJob";
 import HiringJob from "./pages/HiringJob";
 import EditJob from "./pages/EditJob";
 import { CandidateProfile } from "./pages/CandidateProfile";
+import CandidateDashboardLayout from "./layouts/CandidateDashboardLayout";
+import CandidateDashboard from "./components/candidate/CandidateDashboard";
 
 // Protected routes that should not show navbar and footer
 const PROTECTED_ROUTES = [
@@ -78,6 +80,7 @@ const PROTECTED_ROUTES = [
   "/settings",
   "/support",
   "/notfications",
+  "/candidate/dashboard",
 ];
 
 // Create a layout that conditionally renders Navbar and Footer
@@ -152,6 +155,14 @@ const AppRoutes = () => {
             <Route path="/settings" element={<Settings />} />
             <Route path="/support" element={<Support />} />
             <Route path="/notfications" element={<Notfication />} />
+          </Route>
+
+          {/* candidate routes */}
+          <Route element={<CandidateDashboardLayout />}>
+            <Route
+              path="/candidate/dashboard"
+              element={<CandidateDashboard />}
+            />
           </Route>
         </Routes>
       </Layout>

@@ -6,6 +6,7 @@ const Sidebar = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const location = useLocation();
+  const isCandidatePath = location.pathname.startsWith("/candidate");
 
   useEffect(() => {
     2;
@@ -66,6 +67,52 @@ const Sidebar = () => {
     },
     {
       path: "/candidate_emails",
+      label: "Candidate Emails",
+    },
+  ];
+
+  const candidateMenuItems = [
+    {
+      path: "/candidate/dashboard",
+      label: "Dashboard",
+      icon: "https://static.codia.ai/image/2025-03-15/71e3b14d-fff7-4147-95ec-52eb8fafce0f.svg",
+    },
+    {
+      path: "/candidate/jobs",
+      label: "Jobs",
+      icon: "https://static.codia.ai/image/2025-03-15/732cba35-3dd2-42de-bb34-d8c2dd35c629.svg",
+    },
+    {
+      path: "/candidate/HiringPipeline",
+      label: "Hiring Pipeline",
+      icon: "https://static.codia.ai/image/2025-03-15/0754e61e-3cab-4cd9-beea-60d47dd0d1ab.svg",
+    },
+    {
+      path: "/candidate/calender",
+      label: "Calendar",
+      icon: "https://static.codia.ai/image/2025-03-15/6b67655f-6494-454a-8869-5923a09823f4.svg",
+    },
+    {
+      path: "/candidate/ai_analysis",
+      label: "AI Analysis",
+      icon: "https://static.codia.ai/image/2025-03-15/46492641-16fb-4b59-8d16-65e88b3cc64e.svg",
+    },
+    {
+      path: "/candidate/chat",
+      label: "Chat",
+      icon: "https://static.codia.ai/image/2025-03-15/5a246e2f-2d76-40ce-aa2e-dff4acb53c79.svg",
+      badge: "8",
+    },
+    {
+      path: "/candidate/chat",
+      label: "Team Chat",
+    },
+    {
+      path: "/candidate/candidate_chat",
+      label: "Candidate Chat",
+    },
+    {
+      path: "/candidate/candidate_emails",
       label: "Candidate Emails",
     },
   ];
@@ -153,7 +200,7 @@ const Sidebar = () => {
       </button>
 
       <div
-        className={` md:sticky fixed top-0 left-0 h-screen bg-white border-r border-[#e9e9eb] transition-all duration-300 ease-in-out 
+        className={`md:sticky fixed top-0 left-0 h-screen bg-white border-r border-[#e9e9eb] transition-all duration-300 ease-in-out 
         
           ${isMobile && !isOpen ? "-translate-x-full" : "translate-x-0"}
           z-40`}
@@ -174,9 +221,11 @@ const Sidebar = () => {
 
           {/* Main Menu */}
           <div className="flex-1 px-2 space-y-1">
-            {menuItems.map((item, index) => (
-              <MenuItem key={index} item={item} />
-            ))}
+            {(isCandidatePath ? candidateMenuItems : menuItems).map(
+              (item, index) => (
+                <MenuItem key={index} item={item} />
+              )
+            )}
           </div>
 
           {/* Bottom Menu */}
