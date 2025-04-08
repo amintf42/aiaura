@@ -36,16 +36,10 @@ const StatCard: React.FC<StatCardProps> = ({
       </div>
     </div>
     <div className="my-4  h-[60px] w-full">
-      <svg className="w-full h-full" viewBox="0 0 200 60" fill="none">
+      <svg className="w-full h-full " viewBox="0 0 200 60" fill="none">
         <path
           d={trend}
-          stroke={
-            typeof count === "string"
-              ? "#FF6A00"
-              : change >= 0
-              ? "#19BFB7"
-              : "#FF6B6B"
-          }
+          stroke={suffix ? "#FF6A00" : change >= 0 ? "#19BFB7" : "#FF6B6B"}
           strokeWidth="2"
           fill="none"
         />

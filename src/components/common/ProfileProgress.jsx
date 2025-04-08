@@ -47,16 +47,15 @@ const ProfileProgress = () => {
             r={radius}
             fill="none"
             stroke="#e5e7eb"
-            strokeWidth="8"
+            strokeWidth="6"
           />
-          {/* حلقه پیشرفت */}
           <circle
             cx="50"
             cy="50"
             r={radius}
             fill="none"
             stroke="#10b981"
-            strokeWidth="8"
+            strokeWidth="6"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             strokeLinecap="round"

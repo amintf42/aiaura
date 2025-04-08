@@ -55,6 +55,7 @@ import SalaryJob from "./pages/SalaryJob";
 import HiringJob from "./pages/HiringJob";
 import EditJob from "./pages/EditJob";
 import { CandidateProfile } from "./pages/CandidateProfile";
+// candidate routes
 import CandidateDashboardLayout from "./layouts/CandidateDashboardLayout";
 import CandidateDashboard from "./components/candidate/CandidateDashboard";
 
