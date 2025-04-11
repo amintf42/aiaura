@@ -207,7 +207,10 @@ function CandidateJobs() {
           </p>
         </div>
         <div className="flex gap-3 items-center">
-          <button className="px-4 py-3 cursor-pointer rounded-lg bg-[#19BFB7] text-white text-sm font-semibold">
+          <button
+            className="px-4 py-3 cursor-pointer rounded-lg bg-[#19BFB7] text-white text-sm font-semibold"
+            onClick={() => navigate("/candidate/jobs/appliedjobs")}
+          >
             view Applied Jobs
           </button>
           <SearchBar />

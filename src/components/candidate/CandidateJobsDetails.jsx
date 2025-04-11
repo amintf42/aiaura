@@ -1,5 +1,5 @@
 import React from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import LocIcon from "../../assets/icons/locIcon.svg";
 import TimeIcon from "../../assets/icons/timeIcon.svg";
@@ -7,8 +7,31 @@ import BagIcon from "../../assets/icons/bagIcon.svg";
 import PaperIcon from "../../assets/icons/paperIcon.svg";
 
 function CandidateJobsDetails() {
+  const navigate = useNavigate();
   const location = useLocation();
   const job = location.state;
+
+  // const handleCardClick = (jobr) => {
+  //   navigate(`/candidate/jobs/appliedjobs`, { state: [jobr] });
+  // };
+
+  // const handleCardClick = (jobr) => {
+  //   const prevJobs = location.state; // آرایه قبلی از job ها (یا خالی)
+  //   const updatedJobs = Array.isArray(prevJobs)
+  //     ? [...prevJobs, jobr]
+  //     : [prevJobs, jobr]; // اضافه کردن job جدید
+
+  //   navigate("/candidate/jobs/appliedjobs", { state: updatedJobs });
+  // };
+
+  const handleCardClick = (jobr) => {
+    const saved = JSON.parse(sessionStorage.getItem("appliedJobs")) || [];
+    const exists = saved.some((j) => j.id === jobr.id);
+    const updated = exists ? saved : [...saved, jobr];
+
+    sessionStorage.setItem("appliedJobs", JSON.stringify(updated));
+    navigate("/candidate/jobs/appliedjobs");
+  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -36,7 +59,10 @@ function CandidateJobsDetails() {
             </div>
           </div>
         </div>
-        <button className="text-white text-sm font-semibold rounded-lg px-4 py-2 bg-[#19BFB7] cursor-pointer">
+        <button
+          className="text-white text-sm font-semibold rounded-lg px-4 py-2 bg-[#19BFB7] cursor-pointer"
+          onClick={() => handleCardClick(job)}
+        >
           Apply Job
         </button>
       </div>
