@@ -83,8 +83,8 @@ const Sidebar = () => {
       icon: "https://static.codia.ai/image/2025-03-15/732cba35-3dd2-42de-bb34-d8c2dd35c629.svg",
     },
     {
-      path: "/candidate/HiringPipeline",
-      label: "Hiring Pipeline",
+      path: "/candidate/applications",
+      label: "Applications",
       icon: "https://static.codia.ai/image/2025-03-15/0754e61e-3cab-4cd9-beea-60d47dd0d1ab.svg",
     },
     {
@@ -92,28 +92,18 @@ const Sidebar = () => {
       label: "Calendar",
       icon: "https://static.codia.ai/image/2025-03-15/6b67655f-6494-454a-8869-5923a09823f4.svg",
     },
+
     {
-      path: "/candidate/ai_analysis",
-      label: "AI Analysis",
+      path: "/candidate/interview-preperation",
+      label: "Interview Preperation",
       icon: "https://static.codia.ai/image/2025-03-15/46492641-16fb-4b59-8d16-65e88b3cc64e.svg",
     },
+
     {
       path: "/candidate/chat",
       label: "Chat",
       icon: "https://static.codia.ai/image/2025-03-15/5a246e2f-2d76-40ce-aa2e-dff4acb53c79.svg",
       badge: "8",
-    },
-    {
-      path: "/candidate/chat",
-      label: "Team Chat",
-    },
-    {
-      path: "/candidate/candidate_chat",
-      label: "Candidate Chat",
-    },
-    {
-      path: "/candidate/candidate_emails",
-      label: "Candidate Emails",
     },
   ];
 
