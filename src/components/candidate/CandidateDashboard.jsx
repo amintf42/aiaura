@@ -7,10 +7,12 @@ import CalenderIcon from "../../assets/icons/calenderIcon.svg";
 import TimeIcon from "../../assets/icons/timeIcon.svg";
 import { DayPicker, getDefaultClassNames } from "react-day-picker";
 import "react-day-picker/style.css";
+import { useNavigate } from "react-router-dom";
 
 function CandidateDashboard() {
   const [selected, setSelected] = useState(null);
   const defaultClassNames = getDefaultClassNames();
+  const navigate = useNavigate();
 
   const [stats, setStats] = useState({
     activeJobs: { count: 2420, change: 40 },
@@ -96,7 +98,10 @@ function CandidateDashboard() {
         </div>
 
         <div className="flex gap-3 items-center">
-          <butoon className="text-gray-700 px-3 py-2 border text-sm font-semibold border-gray-300 rounded-lg cursor-pointer">
+          <butoon
+            className="text-gray-700 px-3 py-2 border text-sm font-semibold border-gray-300 rounded-lg cursor-pointer"
+            onClick={() => navigate("/candidate/userprofile")}
+          >
             Edit Profile
           </butoon>
           <butoon className="text-white px-3 py-2 bg-[#19BFB7] text-sm font-semibold rounded-lg cursor-pointer">

@@ -35,15 +35,15 @@ export const TechnicalSkills = () => {
   ];
 
   return (
-    <aside className="flex flex-col gap-5 w-[356px] max-md:w-full">
-      <div className="flex flex-col flex-1 gap-4">
-        <div className="flex flex-col flex-1 items-start  bg-[#FDFDFD] rounded-xl border border-gray-200 shadow-sm">
+    <aside className="flex flex-col gap-5 max-md:w-full h-full">
+      <div className="flex flex-col flex-1 gap-4 h-full">
+        <div className="flex flex-col flex-1 items-start h-full bg-[#FDFDFD] rounded-xl border border-gray-200 ">
           <div className="flex flex-col flex-1 gap-0.5 w-full">
-            <h2 className="flex-1 gap-4 px-5 pt-3 pb-2 text-sm font-semibold leading-5 text-gray-900">
+            <h2 className=" gap-4 px-5 pt-3 pb-2 text-sm font-semibold  text-gray-900">
               Technical Skills
             </h2>
-            <div className="flex flex-col flex-1 bg-white rounded-xl border border-gray-200 shadow-sm">
-              <div className="flex flex-col gap-5 p-5">
+            <div className="flex flex-col flex-1 bg-white rounded-xl border border-gray-200 h-full">
+              <div className="flex flex-col gap-5 p-5 h-full">
                 <div className="flex flex-wrap gap-5">
                   {skills.map((skill, index) => (
                     <SkillTag key={index} skill={skill} />

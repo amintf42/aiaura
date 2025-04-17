@@ -3,7 +3,7 @@ import MicrosoftIcon from "../assets/icons/microsoftIcon.svg";
 
 export const WorkExperience = () => {
   return (
-    <section className="flex flex-col flex-1 gap-6 px-8">
+    <section className="flex flex-col flex-1 gap-6 ">
       <article className="flex flex-col gap-5">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col  bg-[#FDFDFD] rounded-xl border border-gray-200 ">
