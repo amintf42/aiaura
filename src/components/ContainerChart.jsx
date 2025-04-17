@@ -60,6 +60,65 @@ const CircleChart = () => {
   );
 };
 
+const CircleCharCompany = () => {
+  const [state] = React.useState({
+    series: [44, 55, 67],
+    options: {
+      chart: {
+        offsetX: -50,
+        height: 250,
+        width: 420,
+        type: "radialBar",
+      },
+      plotOptions: {
+        radialBar: {
+          dataLabels: {
+            name: {
+              fontSize: "22px",
+            },
+            value: {
+              fontSize: "22px",
+            },
+            total: {
+              show: true,
+              label: "",
+              fontSize: "35px",
+              formatter: function () {
+                return 249;
+              },
+            },
+          },
+          barLabels: {
+            enabled: true,
+            useSeriesColors: true,
+            offsetX: 210,
+            offsetY: 100,
+            fontSize: "16px",
+            formatter: function (seriesName, opts) {
+              return seriesName;
+            },
+          },
+        },
+      },
+      colors: ["#009C97", "#19BFB7", "#6960EC"],
+      labels: ["Collaborative", "Innovative", "Fast-Paced"],
+    },
+  });
+
+  return (
+    <div className="w-full h-full flex items-center justify-center">
+      {/* <h2 className="text-lg font-semibold mb-3">Radial Chart</h2> */}
+      <ReactApexChart
+        options={state.options}
+        series={state.series}
+        type="radialBar"
+        height={250}
+        width={420}
+      />
+    </div>
+  );
+};
+
 const LineDashedChart = () => {
   const [state, setState] = React.useState({
     series: [
@@ -93,6 +152,113 @@ const LineDashedChart = () => {
           align: "left",
         },
       },
+      legend: {
+        tooltipHoverFormatter: function (val, opts) {
+          return (
+            val +
+            " - <strong>" +
+            opts.w.globals.series[opts.seriesIndex][opts.dataPointIndex] +
+            "</strong>"
+          );
+        },
+      },
+      markers: {
+        size: 0,
+        hover: {
+          sizeOffset: 10,
+        },
+      },
+
+      xaxis: {
+        categories: [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ],
+      },
+      tooltip: {
+        enabled: true,
+        y: [
+          {
+            title: {
+              formatter: function (val) {
+                return val + " (mins)";
+              },
+            },
+          },
+          {
+            title: {
+              formatter: function (val) {
+                return val + " per session";
+              },
+            },
+          },
+          {
+            title: {
+              formatter: function (val) {
+                return val;
+              },
+            },
+          },
+        ],
+      },
+      grid: {
+        borderColor: "#f1f1f1",
+      },
+      colors: ["#6960EC", "#B692F6"],
+    },
+  });
+
+  return (
+    <div className="w-full">
+      <ReactApexChart
+        options={state.options}
+        series={state.series}
+        type="line"
+        height={350}
+        width="100%"
+      />
+    </div>
+  );
+};
+
+const LineDashedChartCompany = () => {
+  const [state, setState] = React.useState({
+    series: [
+      {
+        data: [45, 52, 38, 24, 33, 26, 21, 20, 6, 8, 15, 10],
+      },
+      {
+        data: [35, 41, 62, 42, 13, 18, 29, 37, 36, 51, 32, 35],
+      },
+    ],
+    options: {
+      chart: {
+        height: 350,
+        width: 350,
+        type: "line",
+        zoom: {
+          enabled: false,
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        width: [5, 3],
+        curve: "straight",
+        dashArray: [0, 6],
+      },
+
       legend: {
         tooltipHoverFormatter: function (val, opts) {
           return (
@@ -307,7 +473,9 @@ const BasicColumnChartForJob = () => {
 
 export {
   CircleChart,
+  CircleCharCompany,
   LineDashedChart,
+  LineDashedChartCompany,
   BasicColumnChart,
   BasicColumnChartForJob,
 };

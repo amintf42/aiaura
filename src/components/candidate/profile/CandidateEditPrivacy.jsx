@@ -280,12 +280,6 @@ function CandidateEditPrivacy() {
                   <h2 className="text-sm text-gray-700 font-semibold">
                     2024 MacBook Pro 14-inch
                   </h2>
-                  <div className="border border-gray-200 rounded-lg px-2 py-1 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-green-600"></span>
-                    <span className="text-gray-600 text-xs font-semibold">
-                      Active now
-                    </span>
-                  </div>
                 </div>
                 <p className="flex items-center gap-2 text-gray-700">
                   <span className="text-sm text-gray-700 font-normal">

@@ -64,6 +64,7 @@ import CandidateAppliedJobs from "./components/candidate/CandidateAppliedJobs";
 import CandidateAppliedDetails from "./components/candidate/CandidateAppliedDetails";
 import CandidateUserProfile from "./components/candidate/profile/CandidateUserProfile";
 import CandidateEditProfileMain from "./components/candidate/profile/CandidateEditProfileMain";
+import CompanyProfile from "./components/candidate/company/CompanyProfile";
 
 // Protected routes that should not show navbar and footer
 const PROTECTED_ROUTES = [
@@ -94,6 +95,8 @@ const PROTECTED_ROUTES = [
   "/candidate/jobs/applied-details",
   "/candidate/userprofile",
   "/candidate/editprofile",
+  "/candidate/companyprofile",
+  "/candidate/chat",
 ];
 
 // Create a layout that conditionally renders Navbar and Footer
@@ -197,6 +200,11 @@ const AppRoutes = () => {
               path="/candidate/editprofile"
               element={<CandidateEditProfileMain />}
             />
+            <Route
+              path="/candidate/companyprofile"
+              element={<CompanyProfile />}
+            />
+            <Route path="/candidate/chat" element={<CandidateChat />} />
           </Route>
         </Routes>
       </Layout>
