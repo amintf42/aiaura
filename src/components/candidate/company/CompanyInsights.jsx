@@ -3,8 +3,6 @@ import {
   CircleCharCompany,
   LineDashedChart,
   LineDashedChartCompany,
-  BasicColumnChart,
-  BasicColumnChartForJob,
 } from "../../ContainerChart";
 
 function CompanyInsights() {
@@ -21,7 +19,7 @@ function CompanyInsights() {
               </div>
               <div className="flex self-stretch justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
                 <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] rounded-xl">
-                  <div className="flex self-stretch justify-start items-start flex-row gap-4">
+                  <div className="flex self-stretch justify-start items-start flex-col md:flex-row gap-4">
                     <div className="flex flex-1 justify-start items-start flex-col gap-2">
                       <div className="flex self-stretch justify-start items-center flex-row gap-3">
                         <span className="text-[#181D27] text-3xl  font-semibold">
@@ -84,9 +82,9 @@ function CompanyInsights() {
           </div>
         </div>
       </div>
-      <div className=" gap-6 grid grid-cols-3 ">
+      <div className=" gap-6 grid md:grid-cols-3 grid-cols-2 ">
         <div
-          className=" flex w-full justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] "
+          className=" md:col-span-1 col-span-2 flex w-full justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] "
           //   style={{ width: "451px" }}
         >
           <div className="flex self-stretch justify-start items-start flex-col gap-0.5 h-full">

@@ -77,17 +77,17 @@ function CandidateDashboard() {
 
   return (
     <section className="flex flex-col gap-10">
-      <div className="flex justify-between items-start">
+      <div className="flex sm:flex-row flex-col gap-6 justify-between items-start">
         <div className="flex gap-4 items-center">
           <div>
             <ProfileProgress />
           </div>
 
           <div className="flex flex-col gap-1 items-start">
-            <h2 className="text-gray-800 font-semibold text-2xl">
+            <h2 className="text-gray-800 font-semibold sm:text-2xl text-lg">
               Welcome back, Olivia
             </h2>
-            <p className="text-gray-400 text-sm font-medium">
+            <p className="text-gray-400 sm:text-sm text-xs font-medium">
               Here is a complete overview of your jobs.
             </p>
             <button className="mt-4 flex items-center gap-2 px-2 py-1.5 border border-gray-300 rounded-md text-gray-500 text-xs font-bold hover:bg-gray-100 transition duration-200 cursor-pointer">
@@ -138,8 +138,8 @@ function CandidateDashboard() {
       </div>
 
       {/*  */}
-      <div className="grid grid-cols-3 gap-6">
-        <div className="col-span-2">
+      <div className="lg:grid lg:grid-cols-3 flex flex-col gap-6">
+        <div className="lg:col-span-2">
           <div className="border border-gray-300 rounded-lg bg-gray-50 ">
             <h1 className="text-sm text-gray-800 font-semibold flex items-center gap-2 px-4 py-2">
               <span>
@@ -242,17 +242,19 @@ function CandidateDashboard() {
                   <div className="flex gap-3 items-center md:col-span-3 col-span-2">
                     <input
                       type="checkbox"
-                      className="rounded border-gray-300 text-sm"
+                      className="rounded border-gray-300 text-sm sm:block hidden"
                     />
-                    <h5 className="text-gray-500 font-semibold">Company</h5>
+                    <h5 className="text-gray-500 font-semibold sm:text-sm text-xs">
+                      Company
+                    </h5>
                   </div>
 
                   <div className="grid grid-cols-2 col-span-2 ">
-                    <h5 className="text-gray-500 font-semibold  text-sm ">
+                    <h5 className="text-gray-500 font-semibold  sm:text-sm text-xs ">
                       Position Applied
                     </h5>
 
-                    <h5 className="text-gray-500 font-semibold  text-sm">
+                    <h5 className="text-gray-500 font-semibold  sm:text-sm text-xs">
                       Status
                     </h5>
                   </div>
@@ -267,7 +269,7 @@ function CandidateDashboard() {
                     <div className="flex items-center gap-3 md:col-span-3 col-span-2">
                       <input
                         type="checkbox"
-                        className="rounded border-gray-300"
+                        className="rounded border-gray-300 sm:block hidden"
                       />
 
                       <img
@@ -276,23 +278,23 @@ function CandidateDashboard() {
                         className="w-10 h-10 rounded-full md:block hidden"
                       />
                       <div>
-                        <p className="font-medium text-gray-900">
+                        <p className="font-medium text-gray-900 sm:text-lg text-sm">
                           {interview.name}
                         </p>
-                        <p className="text-sm text-gray-500">
+                        <p className="sm:text-sm text-xs text-gray-500">
                           {interview.email}
                         </p>
                       </div>
                     </div>
                     <div className="">
-                      <p className="font-medium text-sm text-gray-500">
+                      <p className="font-medium sm:text-sm text-xs text-gray-500">
                         {interview.position}
                       </p>
                     </div>
 
                     <div className=" w-full flex items-center md:justify-between md:gap-0 gap-2 sm:mr-3">
                       <span
-                        className={`font-medium  text-center md:text-[11px] text-[10px] ${
+                        className={`font-medium  text-center md:text-[11px] sm:text-[10px] text-[9px] ${
                           interview.status === "Active" ||
                           interview.status === "Shortlisted"
                             ? "bg-green-100 border border-green-400 text-green-600"
@@ -303,7 +305,7 @@ function CandidateDashboard() {
                       >
                         {interview.status}
                       </span>
-                      <span className="text-gray-600 cursor-pointer md:text-xl text-md font-bold ">
+                      <span className="text-gray-600 cursor-pointer md:text-xl text-md font-bold sm:block hidden">
                         &#8942;
                       </span>
                     </div>

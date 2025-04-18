@@ -51,7 +51,7 @@ function CandidateEditPrivacy() {
             Please enter your current password to change your password.
           </p>
         </div>
-        <div className="min-w-[560px] max-w-[720px] flex flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+        <div className="min-w-[320px] max-w-[720px] flex flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
           <div className="flex self-stretch justify-start items-start flex-col gap-6 p-[24px]">
             <form action="" className="w-full flex items-start gap-5 flex-col">
               <div className="w-full pb-8 border-b border-gray-200 flex items-start ">
@@ -119,21 +119,7 @@ function CandidateEditPrivacy() {
               </div>
             </form>
           </div>
-          <div className="flex self-stretch justify-start items-center flex-col gap-4 pb-4">
-            <svg
-              width="720"
-              height="1"
-              viewBox="0 0 720 1"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M720 1H0V0H720V1Z"
-                fill="#E9EAEB"
-              />
-            </svg>
+          <div className="flex self-stretch justify-start items-center flex-col gap-4 pb-4 border-t border-gray-200 pt-4">
             <div className="flex items-center justify-end w-full gap-3 px-6">
               <button className="bg-[#009C97] text-white rounded-lg px-3 py-1.5 cursor-pointer font-semibold text-sm">
                 Save changes
@@ -158,7 +144,7 @@ function CandidateEditPrivacy() {
             What can recruiter see in your profile?
           </p>
         </div>
-        <div className="min-w-[560px] max-w-[720px] flex flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+        <div className="min-w-[320px] max-w-[720px] flex flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
           <div className="flex self-stretch justify-start items-start flex-col gap-6 p-[24px]">
             <form action="" className="w-full flex items-start gap-5 flex-col">
               <div className=" w-full ">
@@ -203,21 +189,7 @@ function CandidateEditPrivacy() {
               </div>
             </form>
           </div>
-          <div className="flex self-stretch justify-start items-center flex-col gap-4 pb-4">
-            <svg
-              width="720"
-              height="1"
-              viewBox="0 0 720 1"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fillRule="evenodd"
-                clipRule="evenodd"
-                d="M720 1H0V0H720V1Z"
-                fill="#E9EAEB"
-              />
-            </svg>
+          <div className="flex self-stretch justify-start items-center flex-col gap-4 pb-4 border-t border-gray-200 pt-4">
             <div className="flex items-center justify-end w-full gap-3 px-6">
               <button className="bg-[#009C97] text-white rounded-lg px-3 py-1.5 cursor-pointer font-semibold text-sm">
                 Save changes
@@ -244,7 +216,7 @@ function CandidateEditPrivacy() {
             activity on your account.
           </p>
         </div>
-        <div className="min-w-[560px] p-6 max-w-[720px] flex gap-6 flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+        <div className="min-w-[320px] p-6 max-w-[720px] flex gap-6 flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
           <div className="flex items-start justify-start gap-4 w-full border-b border-gray-200 pb-6">
             <BsDisplay className="w-7 h-7 text-gray-800 " />
             <div className="flex flex-col gap-2">
@@ -259,11 +231,11 @@ function CandidateEditPrivacy() {
                   </span>
                 </div>
               </div>
-              <p className="flex items-center gap-2 text-gray-700">
+              <p className="flex max-[420px]:flex-col max-[420px]:items-start items-center gap-2 text-gray-700">
                 <span className="text-sm text-gray-700 font-normal">
                   Melbourne, Australia
                 </span>
-                &bull;
+                <span className="max-[420px]:hidden"> &bull;</span>
                 <span className="text-sm text-gray-700 font-normal">
                   22 Jan at 10:40am
                 </span>
@@ -281,11 +253,11 @@ function CandidateEditPrivacy() {
                     2024 MacBook Pro 14-inch
                   </h2>
                 </div>
-                <p className="flex items-center gap-2 text-gray-700">
+                <p className="flex max-[420px]:flex-col max-[420px]:items-start items-center gap-2 text-gray-700">
                   <span className="text-sm text-gray-700 font-normal">
                     Melbourne, Australia
                   </span>
-                  &bull;
+                  <span className="max-[420px]:hidden"> &bull;</span>
                   <span className="text-sm text-gray-700 font-normal">
                     22 Jan at 10:40am
                   </span>

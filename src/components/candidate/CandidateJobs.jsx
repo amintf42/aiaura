@@ -199,33 +199,33 @@ function CandidateJobs() {
   return (
     <div>
       {/* div heading */}
-      <div className="flex justify-between items-center ">
+      <div className="flex sm:flex-row flex-col justify-between sm:items-center items-start gap-6 w-full ">
         <div>
           <h1 className="text-gray-800 font-semibold text-lg ">Jobs</h1>
           <p className="text-gray-400 font-normal text-sm">
             Here are all the jobs you can apply
           </p>
         </div>
-        <div className="flex gap-3 items-center">
+        <div className="flex gap-3 items-center sm:justify-end w-full">
           <button
-            className="px-4 py-3 cursor-pointer rounded-lg bg-[#19BFB7] text-white text-sm font-semibold"
+            className="px-4 py-3 cursor-pointer rounded-lg bg-[#19BFB7] text-white sm:text-sm text-xs font-semibold"
             onClick={() => navigate("/candidate/jobs/appliedjobs")}
           >
             view Applied Jobs
           </button>
-          <SearchBar />
+          <SearchBar className="max-sm:w-2/3" />
         </div>
       </div>
 
       <div className="mt-16 flex flex-col gap-10">
         {/* div filter */}
         <div className=" flex justify-between items-center">
-          <div className="flex gap-3 items-center">
+          <div className="flex gap-3 flex-row sm:flex-nowrap flex-wrap items-center">
             {filters.map((f, index) => (
               <button
                 key={index}
                 onClick={() => setFilter(f)}
-                className={`border border-gray-200  px-4 py-2 cursor-pointer rounded-lg text-gray-700 text-xs font-semibold ${
+                className={`border border-gray-200  px-4 py-2 cursor-pointer rounded-lg text-gray-700 sm:text-xs text-[11px] font-semibold ${
                   filter === f
                     ? "bg-[#19BFB7] text-white border-none "
                     : "hover:bg-gray-100 duration-150 transition"
@@ -235,7 +235,7 @@ function CandidateJobs() {
               </button>
             ))}
           </div>
-          <div className="flex gap-5 items-center">
+          <div className="sm:flex gap-5 items-center hidden">
             <button className="border border-gray-200 rounded-md p-1.5 cursor-pointer hover:bg-gray-100 duration-150 transition text-gray-700 ">
               <img src={VectorIcon} alt="" />
             </button>{" "}

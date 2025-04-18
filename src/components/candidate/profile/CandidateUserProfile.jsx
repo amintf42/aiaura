@@ -19,14 +19,18 @@ function CandidateUserProfile() {
       {/* division top */}
       <section className="w-full relative pb-36">
         <div className="w-full h-54 bg-linear-to-r from-sky-300 to-white"></div>
-        <div className="absolute top-[160px] pl-10 flex justify-between items-center w-full">
+        <div className="absolute sm:top-[160px] max-[420px]:top-[190px] top-[180px] sm:pl-10 flex justify-between items-center w-full">
           <div className="flex  items-center justify-start ">
             <div className="flex justify-center items-center relative">
-              <img src={Avatar} alt="" className="" />
-              <div className="absolute bottom-[24px] right-[24px]">
+              <img
+                src={Avatar}
+                alt=""
+                className="md:w-44 md:h-44 sm:w-36 sm:h-36 max-[420px]:h-24 max-[420px]:w-24 h-36  w-36 "
+              />
+              <div className="absolute md:bottom-[24px] sm:bottom-[18px] max-[420px]:bottom-[10px] max-[420px]:right-[12px] w-[32px] h-[32px] max-[420px]:h-[20px] max-[420px]:w-[20px]  bottom-[15px] right-[24px] ">
                 <svg
-                  width="32"
-                  height="32"
+                  // width="32"
+                  // height="32"
                   viewBox="0 0 32 32"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -53,10 +57,12 @@ function CandidateUserProfile() {
             </div>
 
             <div className=" flex justify-start flex-col gap-1">
-              <p className=" text-[#181D27] text-2xl  font-semibold">
+              <p className=" text-[#181D27] md:text-2xl sm:text-lg text-sm  font-semibold">
                 Olivia Rhye
               </p>
-              <p className=" text-[#535862] ">olivia@aiaura.com</p>
+              <p className=" text-[#535862] md:text-lg sm:text-sm text-xs ">
+                olivia@aiaura.com
+              </p>
             </div>
           </div>
           <button
@@ -70,7 +76,7 @@ function CandidateUserProfile() {
       </section>
 
       {/* User information */}
-      <section className="flex w-full justify-between items-start">
+      <section className="flex md:flex-row flex-col gap-6 w-full justify-between items-start">
         <div className="flex items-start flex-col gap-3">
           <p className="text-gray-400 font-normal flex gap-2 items-center text-[16px]">
             <span>
@@ -107,11 +113,11 @@ function CandidateUserProfile() {
       {/* Career and educational information section */}
 
       <section className="flex flex-col gap-6 mt-10">
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 grid-cols-2 gap-6">
           <div className="col-span-2">
             <WorkExperience />
           </div>
-          <div className="col-span-1 h-full">
+          <div className="md:col-span-1 col-span-2 h-full">
             <TechnicalSkills />
           </div>
         </div>

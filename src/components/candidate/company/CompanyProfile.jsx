@@ -9,17 +9,21 @@ function CompanyProfile() {
   const [state, setState] = useState("jobs");
 
   return (
-    <div>
+    <div className="flex flex-col gap-5">
       <section className="w-full relative pb-36">
         <div className="w-full h-54 bg-linear-to-r from-sky-300 to-white"></div>
-        <div className="absolute top-[170px] pl-10 flex justify-between items-center w-full">
+        <div className="absolute top-[170px]  sm:pl-10  flex sm:flex-row flex-col justify-between sm:items-start items-center w-full">
           <div className="flex  items-center justify-start w-full">
             <div className="flex justify-center items-center relative">
-              <img src={Avatar} alt="" className="" />
-              <div className="absolute bottom-[24px] right-[24px]">
+              <img
+                src={Avatar}
+                alt=""
+                className="md:w-44 md:h-44 sm:w-36 sm:h-36 max-[420px]:h-24 max-[420px]:w-24 h-36  w-36 "
+              />
+              <div className="absolute md:bottom-[24px] sm:bottom-[18px] max-[420px]:bottom-[10px] max-[420px]:right-[12px] w-[32px] h-[32px] max-[420px]:h-[20px] max-[420px]:w-[20px]  bottom-[15px] right-[24px] ">
                 <svg
-                  width="32"
-                  height="32"
+                  // width="32"
+                  // height="32"
                   viewBox="0 0 32 32"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -44,15 +48,17 @@ function CompanyProfile() {
                 </svg>
               </div>
             </div>
-            <div className="flex justify-between items-center w-full">
+            <div className="flex  justify-between items-center w-full">
               <div className=" flex justify-start flex-col gap-1">
-                <p className=" text-[#181D27] text-2xl  font-semibold">
+                <p className=" text-[#181D27] md:text-2xl sm:text-lg text-sm  font-semibold">
                   Morph and Mind
                 </p>
-                <p className=" text-[#535862] ">Morphandmind.com</p>
+                <p className=" text-[#535862] md:text-lg sm:text-sm text-xs ">
+                  Morphandmind.com
+                </p>
               </div>
 
-              <div className="flex items-center gap-4">
+              <div className="sm:flex hidden items-center gap-4">
                 <button className="border border-gray-200 rounded-lg p-2 shadow-sm cursor-pointer hover:bg-gray-100 transition duration-150 ease-in-out">
                   <FaGithub className="w-5 h-5 text-gray-800" />
                 </button>
@@ -64,6 +70,17 @@ function CompanyProfile() {
                 </button>
               </div>
             </div>
+          </div>
+          <div className="flex items-center gap-4 sm:hidden justify-start w-full">
+            <button className="border border-gray-200 rounded-lg p-2 shadow-sm cursor-pointer hover:bg-gray-100 transition duration-150 ease-in-out">
+              <FaGithub className="w-5 h-5 text-gray-800" />
+            </button>
+            <button className="border border-gray-200 rounded-lg p-2 shadow-sm cursor-pointer hover:bg-gray-100 transition duration-150 ease-in-out">
+              <IoLogoLinkedin className="h-5 w-5 text-[#1275B1]" />
+            </button>
+            <button className="text-white bg-[#009C97] text-sm font-semibold rounded-lg px-4 py-1.5 cursor-pointer">
+              View profile
+            </button>
           </div>
         </div>
       </section>

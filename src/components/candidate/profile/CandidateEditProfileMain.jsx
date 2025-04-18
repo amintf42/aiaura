@@ -18,11 +18,15 @@ const CandidateEditProfileMain = () => {
         <div className="absolute top-[160px] pl-10 flex justify-between items-center w-full">
           <div className="flex  items-center justify-start ">
             <div className="flex justify-center items-center relative">
-              <img src={Avatar} alt="" className="" />
-              <div className="absolute bottom-[24px] right-[24px]">
+              <img
+                src={Avatar}
+                alt=""
+                className="md:w-44 md:h-44 sm:w-36 sm:h-36 max-[420px]:h-24 max-[420px]:w-24 h-36  w-36 "
+              />
+              <div className="absolute md:bottom-[24px] sm:bottom-[18px] max-[420px]:bottom-[10px] max-[420px]:right-[12px] w-[32px] h-[32px] max-[420px]:h-[20px] max-[420px]:w-[20px]  bottom-[15px] right-[24px] ">
                 <svg
-                  width="32"
-                  height="32"
+                  // width="32"
+                  // height="32"
                   viewBox="0 0 32 32"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -49,17 +53,19 @@ const CandidateEditProfileMain = () => {
             </div>
 
             <div className=" flex justify-start flex-col gap-1">
-              <p className=" text-[#181D27] text-2xl  font-semibold">
+              <p className=" text-[#181D27] md:text-2xl sm:text-lg text-sm  font-semibold">
                 Olivia Rhye
               </p>
-              <p className=" text-[#535862] ">olivia@aiaura.com</p>
+              <p className=" text-[#535862] md:text-lg sm:text-sm text-xs ">
+                olivia@aiaura.com
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="flex flex-col gap-10">
-        <div className="w-full flex items-center gap-6">
+        <div className="w-full flex lg:flex-nowrap flex-wrap items-center gap-6">
           <button
             className={` ${
               state === "personal info"

@@ -30,7 +30,7 @@ function CandidateEditNotfication() {
           outside of your notification settings.
         </p>
       </div>
-      <div className="min-w-[560px] max-w-[720px] flex flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+      <div className="min-w-[320px] max-w-[720px] flex flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
         <div className="flex self-stretch justify-start items-start flex-col gap-6 p-[24px]">
           <form action="" className="w-full flex items-start gap-5 flex-col">
             <div className="flex items-start w-full border border-b-gray-200 pb-6">
@@ -155,21 +155,7 @@ function CandidateEditNotfication() {
             </div>
           </form>
         </div>
-        <div className="flex self-stretch justify-start items-center flex-col gap-4 pb-4">
-          <svg
-            width="720"
-            height="1"
-            viewBox="0 0 720 1"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d="M720 1H0V0H720V1Z"
-              fill="#E9EAEB"
-            />
-          </svg>
+        <div className="flex self-stretch justify-start items-center flex-col gap-4 pb-4 border-t border-gray-200 pt-4">
           <div className="flex items-center justify-end w-full gap-3 px-6">
             <button className="bg-[#009C97] text-white rounded-lg px-3 py-1.5 cursor-pointer font-semibold text-sm">
               Save changes
