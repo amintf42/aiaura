@@ -2,7 +2,8 @@ import React from "react";
 import {
   CircleCharCompany,
   LineDashedChart,
-  LineDashedChartCompany,
+  LineDashedChartCompanyAverage,
+  LineDashedChartCompanySuccess,
 } from "../../ContainerChart";
 
 function CompanyInsights() {
@@ -47,7 +48,7 @@ function CompanyInsights() {
                         </div>
                       </div>
                     </div>
-                    <div className="flex justify-start items-start flex-row gap-3">
+                    {/* <div className="flex justify-start items-start flex-row gap-3">
                       <div className="flex justify-start items-center flex-row gap-0.5 bg-[#FAFAFA] border-solid border-[#E9EAEB] border rounded-lg">
                         <div className="flex justify-center items-center flex-row gap-2 py-2 px-3 bg-[#FFFFFF] border-solid border-[#D5D7DA] border rounded-lg shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] h-[36px]">
                           <span className="text-[#414651] text-sm  font-semibold">
@@ -70,20 +71,21 @@ function CompanyInsights() {
                           </span>
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
 
                 <div className="w-full px-5">
-                  <LineDashedChart />
+                  <LineDashedChartCompanyAverage />
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className=" gap-6 grid md:grid-cols-3 grid-cols-2 ">
-        <div
+      <div className=" w-full">
+        {/* gap-6 grid md:grid-cols-3 grid-cols-2 */}
+        {/* <div
           className=" md:col-span-1 col-span-2 flex w-full justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] "
           //   style={{ width: "451px" }}
         >
@@ -97,7 +99,7 @@ function CompanyInsights() {
               <CircleCharCompany />
             </div>
           </div>
-        </div>
+        </div> */}
 
         <div className="flex  justify-start items-start flex-row gap-6 w-full col-span-2">
           <div className="flex flex-1 justify-start items-start flex-row gap-6">
@@ -110,7 +112,7 @@ function CompanyInsights() {
                 </div>
                 <div className="flex self-stretch justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
                   <div className="w-full px-5">
-                    <LineDashedChartCompany />
+                    <LineDashedChartCompanySuccess />
                   </div>
                 </div>
               </div>

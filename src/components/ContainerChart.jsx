@@ -231,15 +231,15 @@ const LineDashedChart = () => {
   );
 };
 
-const LineDashedChartCompany = () => {
+const LineDashedChartCompanyAverage = () => {
   const [state, setState] = React.useState({
     series: [
       {
         data: [45, 52, 38, 24, 33, 26, 21, 20, 6, 8, 15, 10],
       },
-      {
-        data: [35, 41, 62, 42, 13, 18, 29, 37, 36, 51, 32, 35],
-      },
+      // {
+      //   data: [35, 41, 62, 42, 13, 18, 29, 37, 36, 51, 32, 35],
+      // },
     ],
     options: {
       chart: {
@@ -256,7 +256,7 @@ const LineDashedChartCompany = () => {
       stroke: {
         width: [5, 3],
         curve: "straight",
-        dashArray: [0, 6],
+        dashArray: [0, 0],
       },
 
       legend: {
@@ -321,7 +321,114 @@ const LineDashedChartCompany = () => {
       grid: {
         borderColor: "#f1f1f1",
       },
-      colors: ["#6960EC", "#B692F6"],
+      colors: ["#6960EC"],
+    },
+  });
+
+  return (
+    <div className="w-full">
+      <ReactApexChart
+        options={state.options}
+        series={state.series}
+        type="line"
+        height={350}
+        width="100%"
+      />
+    </div>
+  );
+};
+
+const LineDashedChartCompanySuccess = () => {
+  const [state, setState] = React.useState({
+    series: [
+      {
+        data: [35, 41, 62, 42, 13, 18, 29, 37, 36, 51, 32, 35],
+      },
+      // {
+      //   data: [45, 52, 38, 24, 33, 26, 21, 20, 6, 8, 15, 10],
+      // },
+    ],
+    options: {
+      chart: {
+        height: 350,
+        width: 350,
+        type: "line",
+        zoom: {
+          enabled: false,
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        width: [5, 3],
+        curve: "straight",
+        dashArray: [0, 0],
+      },
+
+      legend: {
+        tooltipHoverFormatter: function (val, opts) {
+          return (
+            val +
+            " - <strong>" +
+            opts.w.globals.series[opts.seriesIndex][opts.dataPointIndex] +
+            "</strong>"
+          );
+        },
+      },
+      markers: {
+        size: 0,
+        hover: {
+          sizeOffset: 10,
+        },
+      },
+
+      xaxis: {
+        categories: [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ],
+      },
+      tooltip: {
+        enabled: true,
+        y: [
+          {
+            title: {
+              formatter: function (val) {
+                return val + " (mins)";
+              },
+            },
+          },
+          {
+            title: {
+              formatter: function (val) {
+                return val + " per session";
+              },
+            },
+          },
+          {
+            title: {
+              formatter: function (val) {
+                return val;
+              },
+            },
+          },
+        ],
+      },
+      grid: {
+        borderColor: "#f1f1f1",
+      },
+      colors: ["#7ab2f3"],
     },
   });
 
@@ -475,7 +582,8 @@ export {
   CircleChart,
   CircleCharCompany,
   LineDashedChart,
-  LineDashedChartCompany,
+  LineDashedChartCompanyAverage,
   BasicColumnChart,
   BasicColumnChartForJob,
+  LineDashedChartCompanySuccess,
 };

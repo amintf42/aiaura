@@ -20,7 +20,7 @@ function CompanyProfile() {
                 alt=""
                 className="md:w-44 md:h-44 sm:w-36 sm:h-36 max-[420px]:h-24 max-[420px]:w-24 h-36  w-36 "
               />
-              <div className="absolute md:bottom-[24px] sm:bottom-[18px] max-[420px]:bottom-[10px] max-[420px]:right-[12px] w-[32px] h-[32px] max-[420px]:h-[20px] max-[420px]:w-[20px]  bottom-[15px] right-[24px] ">
+              {/* <div className="absolute md:bottom-[24px] sm:bottom-[18px] max-[420px]:bottom-[10px] max-[420px]:right-[12px] w-[32px] h-[32px] max-[420px]:h-[20px] max-[420px]:w-[20px]  bottom-[15px] right-[24px] ">
                 <svg
                   // width="32"
                   // height="32"
@@ -46,7 +46,7 @@ function CompanyProfile() {
                     </clipPath>
                   </defs>
                 </svg>
-              </div>
+              </div> */}
             </div>
             <div className="flex  justify-between items-center w-full">
               <div className=" flex justify-start flex-col gap-1">

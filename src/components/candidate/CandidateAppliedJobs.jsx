@@ -263,7 +263,7 @@ function CandidateAppliedJobs() {
         </div>
 
         {/* div card */}
-        <div className="grid xl:grid-cols-3 sm:grid-cols-2 grid-cols-1  gap-5">
+        <div className="grid xl:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-5">
           {jobs ? (
             filteredJobs.map((job) => (
               <div
