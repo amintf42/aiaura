@@ -258,6 +258,16 @@ const LineDashedChartCompanyAverage = () => {
         curve: "straight",
         dashArray: [0, 0],
       },
+      yaxis: {
+        title: {
+          text: "No of hires",
+          align: "left",
+          style: {
+            fontSize: "14px",
+            fontWeight: 600,
+          },
+        },
+      },
 
       legend: {
         tooltipHoverFormatter: function (val, opts) {
@@ -364,6 +374,16 @@ const LineDashedChartCompanySuccess = () => {
         width: [5, 3],
         curve: "straight",
         dashArray: [0, 0],
+      },
+      yaxis: {
+        title: {
+          text: "No of Candidates",
+          align: "left",
+          style: {
+            fontSize: "14px",
+            fontWeight: 600,
+          },
+        },
       },
 
       legend: {
