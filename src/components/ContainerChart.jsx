@@ -597,6 +597,152 @@ const BasicColumnChartForJob = () => {
     </div>
   );
 };
+const BasicColumnChartAverageTimeToFill = () => {
+  const [state, setState] = React.useState({
+    series: [
+      {
+        data: [44, 55, 57, 56],
+      },
+    ],
+    options: {
+      legend: {
+        show: false,
+      },
+      chart: {
+        type: "bar",
+        height: 350,
+        widrh: 350,
+      },
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: "20%",
+          borderRadius: 5,
+          borderRadiusApplication: "end",
+          distributed: true,
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        show: true,
+        width: 2,
+        colors: ["transparent"],
+      },
+      xaxis: {
+        categories: [
+          "UI/UX Designer",
+          "Data Scientist",
+          "Front Developer",
+          "Backend Developer",
+        ],
+        title: {
+          text: "Job Title",
+        },
+      },
+      yaxis: {
+        title: {
+          text: "Time",
+        },
+      },
+
+      colors: ["#7F56D9", "#6440B4", "#52378E", "#4E3584"],
+      fill: {
+        opacity: 1,
+      },
+      tooltip: {
+        y: {
+          formatter: function (val) {
+            return "$ " + val + " thousands";
+          },
+        },
+      },
+    },
+  });
+
+  return (
+    <div className="w-full">
+      <ReactApexChart
+        options={state.options}
+        series={state.series}
+        type="bar"
+        height={350}
+        width="100%"
+      />
+    </div>
+  );
+};
+const BasicColumnChartRecruiterWorkload = () => {
+  const [state, setState] = React.useState({
+    series: [
+      {
+        data: [44, 55, 57, 56],
+      },
+    ],
+    options: {
+      legend: {
+        show: false,
+      },
+      chart: {
+        type: "bar",
+        height: 350,
+        widrh: 350,
+      },
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: "20%",
+          borderRadius: 5,
+          borderRadiusApplication: "end",
+          distributed: true,
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      stroke: {
+        show: true,
+        width: 2,
+        colors: ["transparent"],
+      },
+      xaxis: {
+        categories: ["James", "Oliver", "Zack", "Larry"],
+        title: {
+          text: "Recruiter",
+        },
+      },
+      yaxis: {
+        title: {
+          text: "Number of Positions",
+        },
+      },
+      fill: {
+        opacity: 1,
+        colors: ["#329D9C", "#56C596", "#7BE495", "#B2E7C4"],
+      },
+      tooltip: {
+        y: {
+          formatter: function (val) {
+            return "$ " + val + " thousands";
+          },
+        },
+      },
+    },
+  });
+
+  return (
+    <div className="w-full">
+      <ReactApexChart
+        options={state.options}
+        series={state.series}
+        type="bar"
+        height={350}
+        width="100%"
+      />
+    </div>
+  );
+};
 
 export {
   CircleChart,
@@ -606,4 +752,6 @@ export {
   BasicColumnChart,
   BasicColumnChartForJob,
   LineDashedChartCompanySuccess,
+  BasicColumnChartAverageTimeToFill,
+  BasicColumnChartRecruiterWorkload,
 };

@@ -7,6 +7,7 @@ const Sidebar = () => {
   const [chatOpen, setChatOpen] = useState(false);
   const location = useLocation();
   const isCandidatePath = location.pathname.startsWith("/candidate");
+  const isManagerPath = location.pathname.startsWith("/manager");
 
   useEffect(() => {
     2;
@@ -101,6 +102,54 @@ const Sidebar = () => {
 
     {
       path: "/candidate/chat",
+      label: "Chat",
+      icon: "https://static.codia.ai/image/2025-03-15/5a246e2f-2d76-40ce-aa2e-dff4acb53c79.svg",
+      badge: "8",
+    },
+  ];
+  const managerMenuItems = [
+    {
+      path: "/manager/dashboard",
+      label: "Dashboard",
+      icon: "https://static.codia.ai/image/2025-03-15/71e3b14d-fff7-4147-95ec-52eb8fafce0f.svg",
+    },
+    {
+      path: "/manager/candidate",
+      label: "Cndidates",
+      icon: "https://static.codia.ai/image/2025-03-15/732cba35-3dd2-42de-bb34-d8c2dd35c629.svg",
+    },
+    {
+      path: "/manager/jobs",
+      label: "Jobs",
+      icon: "https://static.codia.ai/image/2025-03-15/732cba35-3dd2-42de-bb34-d8c2dd35c629.svg",
+    },
+    {
+      path: "/manager/recruiters",
+      label: "Recruiters",
+      icon: "https://static.codia.ai/image/2025-03-15/732cba35-3dd2-42de-bb34-d8c2dd35c629.svg",
+    },
+    {
+      path: "/manager/reports",
+      label: "Reports",
+      icon: "https://static.codia.ai/image/2025-03-15/46492641-16fb-4b59-8d16-65e88b3cc64e.svg",
+    },
+    {
+      path: "/manager/users",
+      label: "Users",
+      icon: "https://static.codia.ai/image/2025-03-15/732cba35-3dd2-42de-bb34-d8c2dd35c629.svg",
+    },
+    {
+      path: "/ai_analysis",
+      label: "AI Analysis",
+      icon: "https://static.codia.ai/image/2025-03-15/46492641-16fb-4b59-8d16-65e88b3cc64e.svg",
+    },
+    {
+      path: "/manager/calender",
+      label: "Calendar",
+      icon: "https://static.codia.ai/image/2025-03-15/6b67655f-6494-454a-8869-5923a09823f4.svg",
+    },
+    {
+      path: "/manager/chat",
       label: "Chat",
       icon: "https://static.codia.ai/image/2025-03-15/5a246e2f-2d76-40ce-aa2e-dff4acb53c79.svg",
       badge: "8",
@@ -211,11 +260,14 @@ const Sidebar = () => {
 
           {/* Main Menu */}
           <div className="flex-1 px-2 space-y-1">
-            {(isCandidatePath ? candidateMenuItems : menuItems).map(
-              (item, index) => (
-                <MenuItem key={index} item={item} />
-              )
-            )}
+            {(isCandidatePath
+              ? candidateMenuItems
+              : isManagerPath
+              ? managerMenuItems
+              : menuItems
+            ).map((item, index) => (
+              <MenuItem key={index} item={item} />
+            ))}
           </div>
 
           {/* Bottom Menu */}
