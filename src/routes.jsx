@@ -68,6 +68,7 @@ import CompanyProfile from "./components/candidate/company/CompanyProfile";
 import CandidateCalender from "./components/candidate/CandidateCalender";
 import Managerdashboard from "./components/manager/Managerdashboard";
 import ManagerJobs from "./components/manager/ManagerJobs";
+import ManagerUserProfile from "./components/manager/ManagerUserProfile";
 
 // Protected routes that should not show navbar and footer
 const PROTECTED_ROUTES = [
@@ -103,6 +104,7 @@ const PROTECTED_ROUTES = [
   "/candidate/calender",
   "/manager/dashboard",
   "/manager/jobs",
+  "/manager/userprofile",
 ];
 
 // Create a layout that conditionally renders Navbar and Footer
@@ -219,6 +221,10 @@ const AppRoutes = () => {
           <Route element={<CandidateDashboardLayout />}>
             <Route path="/manager/dashboard" element={<Managerdashboard />} />
             <Route path="/manager/jobs" element={<ManagerJobs />} />
+            <Route
+              path="/manager/userprofile"
+              element={<ManagerUserProfile />}
+            />
           </Route>
         </Routes>
       </Layout>
