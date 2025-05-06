@@ -55,7 +55,7 @@ import SalaryJob from "./pages/SalaryJob";
 import HiringJob from "./pages/HiringJob";
 import EditJob from "./pages/EditJob";
 import { CandidateProfile } from "./pages/CandidateProfile";
-// candidate routes
+// candidate components
 import CandidateDashboardLayout from "./layouts/CandidateDashboardLayout";
 import CandidateDashboard from "./components/candidate/CandidateDashboard";
 import CandidateJobs from "./components/candidate/CandidateJobs";
@@ -66,9 +66,10 @@ import CandidateUserProfile from "./components/candidate/profile/CandidateUserPr
 import CandidateEditProfileMain from "./components/candidate/profile/CandidateEditProfileMain";
 import CompanyProfile from "./components/candidate/company/CompanyProfile";
 import CandidateCalender from "./components/candidate/CandidateCalender";
+// manager components
 import Managerdashboard from "./components/manager/Managerdashboard";
 import ManagerJobs from "./components/manager/ManagerJobs";
-import ManagerUserProfile from "./components/manager/ManagerUserProfile";
+import MnagerUserProfileMain from "./components/manager/profile/MnagerUserProfileMain";
 
 // Protected routes that should not show navbar and footer
 const PROTECTED_ROUTES = [
@@ -223,7 +224,7 @@ const AppRoutes = () => {
             <Route path="/manager/jobs" element={<ManagerJobs />} />
             <Route
               path="/manager/userprofile"
-              element={<ManagerUserProfile />}
+              element={<MnagerUserProfileMain />}
             />
           </Route>
         </Routes>
