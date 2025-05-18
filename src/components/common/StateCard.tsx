@@ -18,7 +18,7 @@ const StatCard: React.FC<StatCardProps> = ({
     change < 0
       ? "#e02828"
       : change > 0 && suffix
-      ? "#FF6A00"
+      ? "#FFBF00"
       : change > 0 && !suffix
       ? "#19BFB7"
       : "#FF6B6B";

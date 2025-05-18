@@ -68,8 +68,17 @@ import CompanyProfile from "./components/candidate/company/CompanyProfile";
 import CandidateCalender from "./components/candidate/CandidateCalender";
 // manager components
 import Managerdashboard from "./components/manager/Managerdashboard";
-import ManagerJobs from "./components/manager/ManagerJobs";
+import ManagerJobs from "./components/manager/jobs/ManagerJobs";
 import MnagerUserProfileMain from "./components/manager/profile/MnagerUserProfileMain";
+import ManagerEditJobs from "./components/manager/jobs/ManagerEditJobs";
+import UserManagement from "./components/manager/userManagement/UserManagement";
+import ManagerCalander from "./components/manager/calender/ManagerCalender";
+import ManagerChat from "./components/manager/chat/ManagerChat";
+import ManagerAiAnalysis from "./components/manager/AiAnalysis/ManagerAiAnalysis";
+import ManagerCandidate from "./components/manager/candidate/ManagerCandidate";
+import ManagerRecruiters from "./components/manager/Recruiters/ManagerRecruiters";
+import ManagerUserManagement from "./components/manager/Recruiters/ManagerUserManagement";
+import ManagerReports from "./components/manager/reports/ManagerReports";
 
 // Protected routes that should not show navbar and footer
 const PROTECTED_ROUTES = [
@@ -106,6 +115,15 @@ const PROTECTED_ROUTES = [
   "/manager/dashboard",
   "/manager/jobs",
   "/manager/userprofile",
+  "/manager/editjob",
+  "/manager/usermanagement",
+  "/manager/user",
+  "/manager/calender",
+  "/manager/chat",
+  "/manager/ai_insights",
+  "/manager/candidate",
+  "/manager/recruiters",
+  "/manager/reports",
 ];
 
 // Create a layout that conditionally renders Navbar and Footer
@@ -225,7 +243,26 @@ const AppRoutes = () => {
             <Route
               path="/manager/userprofile"
               element={<MnagerUserProfileMain />}
+            />{" "}
+            <Route path="/manager/jobs" element={<ManagerJobs />} />
+            <Route path="/manager/editjob" element={<ManagerEditJobs />} />
+            <Route
+              path="/manager/usermanagement"
+              element={<UserManagement />}
             />
+            <Route path="/manager/calender" element={<ManagerCalander />} />
+            <Route path="/manager/chat" element={<ManagerChat />} />
+            <Route
+              path="/manager/ai_insights"
+              element={<ManagerAiAnalysis />}
+            />
+            <Route path="/manager/candidate" element={<ManagerCandidate />} />
+            <Route path="/manager/recruiters" element={<ManagerRecruiters />} />
+            <Route
+              path="/manager/recruiters/usermanagement"
+              element={<ManagerUserManagement />}
+            />
+            <Route path="/manager/reports" element={<ManagerReports />} />
           </Route>
         </Routes>
       </Layout>

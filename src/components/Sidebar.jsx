@@ -139,8 +139,8 @@ const Sidebar = () => {
       icon: "https://static.codia.ai/image/2025-03-15/732cba35-3dd2-42de-bb34-d8c2dd35c629.svg",
     },
     {
-      path: "/ai_analysis",
-      label: "AI Analysis",
+      path: "manager/ai_insights",
+      label: "AI Insights",
       icon: "https://static.codia.ai/image/2025-03-15/46492641-16fb-4b59-8d16-65e88b3cc64e.svg",
     },
     {

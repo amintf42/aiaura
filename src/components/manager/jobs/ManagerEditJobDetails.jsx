@@ -1,0 +1,168 @@
+import React from "react";
+import { useLocation } from "react-router-dom";
+
+function ManagerEditJobDetails() {
+  const { state } = useLocation();
+  return (
+    <div>
+      {/* carts */}
+      <div className="flex items-center gap-8">
+        <div className="min-w-[320px] flex flex-1 justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+          <div className="flex self-stretch justify-start items-start flex-col gap-0.5">
+            <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
+              <p className="flex-1 text-[#181D27] text-sm  font-semibold">
+                Active Job Openings
+              </p>
+            </div>
+            <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] relative">
+              <p className="text-gray-700 text-lg font-semibold">
+                150,000 – 250,000
+                <span className="text-xs ml-3 text-gray-500">/ month</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        {/*  */}
+        <div className="min-w-[320px] flex flex-1 justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+          <div className="flex self-stretch justify-start items-start flex-col gap-0.5">
+            <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
+              <p className="flex-1 text-[#181D27] text-sm  font-semibold">
+                Date Posted
+              </p>
+            </div>
+            <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] relative">
+              <p className="text-gray-700 text-lg font-semibold">
+                {state.posted}
+              </p>
+            </div>
+          </div>
+        </div>
+        {/*  */}
+        <div className="min-w-[320px] flex flex-1 justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+          <div className="flex self-stretch justify-start items-start flex-col gap-0.5">
+            <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
+              <p className="flex-1 text-[#181D27] text-sm  font-semibold">
+                Status
+              </p>
+            </div>
+            <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] relative">
+              <p className="text-gray-700 text-lg font-semibold">
+                {state.status}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* description */}
+      <div className="mt-6 flex flex-col gap-10">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-gray-700 font-semibold text-lg">
+            Job Description
+          </h2>
+          <p className="text-gray-500 font-medium text-[16px]">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+            aliquip ex ea commodo consequat. Duis aute irure dolor in
+            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+            pariatur.
+          </p>
+        </div>
+        <div className="flex flex-col gap-7">
+          <div className="flex gap-6 items-center">
+            <div className="min-w-[320px] flex flex-1 justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+              <div className="flex self-stretch justify-start items-start flex-col gap-0.5">
+                <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
+                  <p className="flex-1 text-[#181D27] text-sm  font-semibold">
+                    Job Responsibilities
+                  </p>
+                </div>
+                <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] relative">
+                  <ul className="text-gray-700  list-inside list-disc">
+                    <li className="">
+                      Write clean, scalable code in JavaScript and React
+                    </li>
+                    <li>
+                      Collaborate with cross-functional teams to design
+                      applications
+                    </li>
+                    <li>Optimize components for maximum performance</li>
+                    <li>Troubleshoot and debug software issues</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div className="min-w-[320px] flex flex-1 justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+              <div className="flex self-stretch justify-start items-start flex-col gap-0.5">
+                <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
+                  <p className="flex-1 text-[#181D27] text-sm  font-semibold">
+                    Required Skills & Qualifications
+                  </p>
+                </div>
+                <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] relative">
+                  <ul className="text-gray-700  list-inside list-disc">
+                    <li className="">
+                      Bachelor's degree in Computer Science or related field
+                    </li>
+                    <li>3+ years of experience in frontend development</li>
+                    <li>Proficiency in JavaScript, React.js, and CSS</li>
+                    <li>Strong problem-solving skills</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/*  */}
+          <div className="w-full">
+            <div className="min-w-[320px] flex flex-1 justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+              <div className="flex self-stretch justify-start items-start flex-col gap-0.5">
+                <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
+                  <p className="flex-1 text-[#181D27] text-sm  font-semibold">
+                    Preferred Skills
+                  </p>
+                </div>
+                <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] relative">
+                  <ul className="text-gray-700  list-inside list-disc">
+                    <li className="">Experience with Redux and TypeScript</li>
+                    <li>Knowledge of RESTful APIs and GraphQL</li>
+                    <li>Familiarity with Agile development methodologies</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/*  */}
+
+          <div className="flex flex-col gap-5">
+            <h2 className="text-gray-700 text-lg font-semibold">
+              Compensation & Benefits
+            </h2>
+            <div>
+              <div className="min-w-[320px] flex flex-1 justify-start items-start flex-col bg-[#FDFDFD] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
+                <div className="flex self-stretch justify-start items-start flex-col gap-0.5">
+                  <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
+                    <p className="flex-1 text-[#181D27] text-sm  font-semibold">
+                      Preferred Skills
+                    </p>
+                  </div>
+                  <div className="flex self-stretch justify-start items-start flex-col gap-5 p-[20px] bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)] relative">
+                    <ul className="text-gray-700  list-inside list-disc">
+                      <li className="">Health & dental insurance</li>
+                      <li>Paid time off (20 days per year)</li>
+                      <li>Work-from-home flexibility</li>
+                      <li>Gym membership reimbursement</li>
+                      <li>Learning & development budget</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ManagerEditJobDetails;

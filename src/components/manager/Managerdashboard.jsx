@@ -193,7 +193,19 @@ const Managerdashboard = () => {
                   </div>
                   <div className=" relative h-40 rotate-180  bg-transparent overflow-hidden">
                     <div
-                      className="h-full bg-[#19BFB7] rounded-lg"
+                      className={`h-full ${
+                        index === 0
+                          ? "bg-[#19BFB7]"
+                          : index === 1
+                          ? "bg-[#17ACA5]"
+                          : index === 2
+                          ? "bg-[#149992]"
+                          : index === 3
+                          ? "bg-[#138F89]"
+                          : index === 4
+                          ? "bg-[#0F736E]"
+                          : ""
+                      } rounded-lg`}
                       style={{ height: `${stage.percentage}%` }}
                     />
                     <span className="font-medium absolute top-1 -translate-x-1/2 left-1/2 rotate-180 text-white">
