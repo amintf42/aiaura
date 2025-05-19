@@ -154,7 +154,7 @@ const ManagerRecruiters = () => {
             </p>
           </div>
           <button
-            // onClick={() => navigate("/create_jobs")}
+            onClick={() => navigate("/manager/recruiters/usermanagement")}
             className="px-4 py-2 flex items-center cursor-pointer gap-2 text-white bg-[#19bfb7] rounded-lg hover:bg-[#18ada6]"
           >
             <svg

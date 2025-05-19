@@ -3,13 +3,112 @@ import Avatar2 from "../../../assets/Avatar7.png";
 
 function ManagerUserManagement() {
   const [notificationSettings, setNotificationSettings] = useState({
-    Schedule: false,
-    WorkExperience: false,
-    Education: false,
-    LicensesAndCertifications: false,
-    Skills: false,
-    Socials: false,
+    schedule: false,
+    timeTracking: false,
+    notes: false,
+    jobCosting: false,
+    requests: false,
+    jobs: false,
+    reports: false,
   });
+
+  const initialSections = [
+    {
+      id: "schedule",
+      label: "Schedule",
+      enabled: true,
+      options: [
+        "View their own schedule",
+        "View and complete their own schedule",
+        "Edit their own schedule",
+        "Edit everyone's schedule",
+        "Edit and delete everyone's schedule",
+      ],
+      selectedIndex: 2,
+    },
+    {
+      id: "timeTracking",
+      label: "Time tracking and timesheets",
+      enabled: true,
+      options: [
+        "View and record their own",
+        "View, record, and edit their own",
+        "View, record, and edit everyone's",
+      ],
+      selectedIndex: 0,
+    },
+    {
+      id: "Notes",
+      label: "Notes",
+      description:
+        "Includes all notes across Jobber. You can hide notes for a feature by turning off permissions for that feature.",
+      enabled: true,
+      options: [
+        "View notes on jobs and visits only",
+        "View all notes",
+        "View and edit all",
+        "View, edit, and delete all",
+      ],
+      selectedIndex: 0,
+    },
+    {
+      id: "JobCosting",
+      label: "Job costing",
+      description:
+        "Show job profit by tracking revenue and costs from line items, labor, and expenses.",
+      p: "Turn on show pricing, timesheets, expenses, and jobs to give access to job costing.",
+      enabled: true,
+      selectedIndex: 0,
+    },
+    {
+      id: "Requests",
+      label: "Requests",
+      enabled: true,
+      description: "Includes access to all client custom fields",
+      options: [
+        "View only",
+        "View, create, and edit",
+        "View, create, edit, and delete",
+      ],
+      selectedIndex: 0,
+    },
+    {
+      id: "Jobs",
+      label: "Jobs",
+      enabled: true,
+      options: [
+        "View only",
+        "View, create, and edit",
+        "View, create, edit, and delete",
+      ],
+      selectedIndex: 0,
+    },
+    {
+      id: "Reports",
+      label: "Reports",
+      enabled: true,
+      description:
+        "Users will only be able to see reports available to them based on their other permissions.",
+      selectedIndex: 0,
+    },
+  ];
+
+  const [sections, setSections] = useState(initialSections);
+
+  const toggleSection = (id) => {
+    setSections((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s))
+    );
+  };
+
+  const handleOptionChange = (sectionId, optionIndex) => {
+    setSections((prev) =>
+      prev.map((s) =>
+        s.id === sectionId ? { ...s, selectedIndex: optionIndex } : s
+      )
+    );
+  };
+
   const fileInputRef = useRef(null);
   const handleDivClick = () => {
     if (fileInputRef.current) {
@@ -260,8 +359,8 @@ function ManagerUserManagement() {
         <div className="min-w-[320px] max-w-[720px] flex flex-1 justify-start items-start flex-col bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
           <div className="flex self-stretch justify-start items-start flex-col gap-6 p-[24px]">
             <form action="" className="w-full flex items-start gap-5 flex-col">
-              <div className=" w-full ">
-                <div className="flex  justify-start items-start flex-col gap-1.5">
+              <div className=" w-full flex flex-col gap-5">
+                {/* <div className="flex  justify-start items-start flex-col gap-1.5">
                   <div className="flex justify-between items-center w-full ">
                     <h2 className="text-gray-800 text-lg font-semibold">
                       Schedule
@@ -296,7 +395,79 @@ function ManagerUserManagement() {
                     <p className="text-gray-800">View their own schedule</p>
                     <br />
                   </div>
-                </div>
+                </div> */}
+
+                {sections.map((section) => (
+                  <div
+                    key={section.id}
+                    className=" flex flex-col gap-2 border-b border-gray-200 pb-4 last:border-b-0"
+                  >
+                    <div className="flex justify-between items-center w-full ">
+                      <label className="text-gray-800 text-lg font-semibold">
+                        {section.label}
+                      </label>
+                      {/* <input
+                        type="checkbox"
+                        checked={section.enabled}
+                        onChange={() => toggleSection(section.id)}
+                      /> */}
+                      <div
+                        onClick={() =>
+                          setNotificationSettings((prev) => ({
+                            ...prev,
+                            [section.id]: !prev[section.id],
+                          }))
+                        }
+                        onChange={() => toggleSection(section.id)}
+                        className={`w-10 h-5 rounded-full shadow-sm relative transition-colors duration-300 ease-in-out ${
+                          notificationSettings[section.id]
+                            ? "bg-[#19BFB7]"
+                            : "bg-gray-100"
+                        } px-[3px] cursor-pointer`}
+                      >
+                        <span
+                          className={`rounded-full w-3 h-3 transition-transform duration-200 bg-white ${
+                            notificationSettings[section.id]
+                              ? "translate-x-5"
+                              : "translate-x-0"
+                          } shadow-sm absolute -translate-y-1/2 top-1/2`}
+                        ></span>
+                      </div>
+                    </div>
+
+                    {section.description && (
+                      <p className="text-gray-500 font-semibold text-sm">
+                        {section.description}
+                      </p>
+                    )}
+                    {section.p && (
+                      <p className="text-gray-400 font-semibold text-sm">
+                        {section.p}
+                      </p>
+                    )}
+
+                    {section.enabled && (
+                      <div style={{ marginTop: "8px" }}>
+                        {section.options?.map((option, index) => (
+                          <label
+                            key={index}
+                            className="text-gray-800 flex items-center gap-2"
+                          >
+                            <input
+                              type="radio"
+                              name={section.id}
+                              checked={section.selectedIndex === index}
+                              onChange={() =>
+                                handleOptionChange(section.id, index)
+                              }
+                            />
+                            {option}
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
             </form>
           </div>

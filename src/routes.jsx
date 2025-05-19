@@ -79,6 +79,7 @@ import ManagerCandidate from "./components/manager/candidate/ManagerCandidate";
 import ManagerRecruiters from "./components/manager/Recruiters/ManagerRecruiters";
 import ManagerUserManagement from "./components/manager/Recruiters/ManagerUserManagement";
 import ManagerReports from "./components/manager/reports/ManagerReports";
+import AddUserManagement from "./components/manager/userManagement/AddUserManagement";
 
 // Protected routes that should not show navbar and footer
 const PROTECTED_ROUTES = [
@@ -117,12 +118,14 @@ const PROTECTED_ROUTES = [
   "/manager/userprofile",
   "/manager/editjob",
   "/manager/usermanagement",
+  "/manager/addusermanagement",
   "/manager/user",
   "/manager/calender",
   "/manager/chat",
   "/manager/ai_insights",
   "/manager/candidate",
   "/manager/recruiters",
+  "/manager/recruiters/usermanagement",
   "/manager/reports",
 ];
 
@@ -261,6 +264,10 @@ const AppRoutes = () => {
             <Route
               path="/manager/recruiters/usermanagement"
               element={<ManagerUserManagement />}
+            />{" "}
+            <Route
+              path="/manager/usermanagement/addusermanagement"
+              element={<AddUserManagement />}
             />
             <Route path="/manager/reports" element={<ManagerReports />} />
           </Route>
