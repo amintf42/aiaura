@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import Avatar2 from "../../../assets/Avatar7.png";
-import { useNavigate } from "react-router-dom";
 
 function AddUserManagement() {
   const [notificationSettings, setNotificationSettings] = useState({
@@ -95,7 +94,6 @@ function AddUserManagement() {
   ];
 
   const [sections, setSections] = useState(initialSections);
-  const navigate = useNavigate();
 
   const toggleSection = (id) => {
     setSections((prev) =>

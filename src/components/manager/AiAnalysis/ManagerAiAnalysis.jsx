@@ -76,35 +76,6 @@ const ManagerAiAnalysis = () => {
               </div>
             </div>
 
-            <div className="flex self-stretch justify-start items-start flex-col mx-7 gap-0.5 border border-gray-200 rounded-xl">
-              <div className="flex self-stretch justify-start items-center flex-row gap-4 pt-3 pb-2 px-[20px]">
-                <p className="flex-1 text-[#181D27] text-sm  font-semibold">
-                  AI Insights
-                </p>
-
-                <div className="flex justify-start items-center flex-row gap-3">
-                  <span className="text-[#009C97] text-lg  font-semibold p-1 cursor-pointer">
-                    <IoIosArrowBack />
-                  </span>
-                  <span className="text-[#009C97] text-lg  font-semibold p-1 cursor-pointer">
-                    <IoIosArrowForward />
-                  </span>
-                </div>
-              </div>
-              <div className=" h-full w-full  p-4 bg-[#FFFFFF] border-solid border-[#E9EAEB] border rounded-xl shadow-[_0px_1px_2px_0px_rgba(10,13,18,0.05)]">
-                <p className="text-gray-600 text-sm ">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud exercitation ullamco
-                  laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum
-                  dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                  cupidatat non proident, sunt in culpa qui officia deserunt
-                  mollit anim id est laborum.
-                </p>
-              </div>
-            </div>
-
             <div className="flex self-stretch justify-start items-start flex-col gap-6">
               <div className="flex self-stretch justify-start items-start flex-col gap-6 px-[32px]">
                 <div className="w-full grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-6 mb-6">

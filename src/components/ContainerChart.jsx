@@ -149,7 +149,7 @@ const CircleChartManager = () => {
           barLabels: {
             enabled: true,
             useSeriesColors: true,
-            offsetX: 280,
+            offsetX: 290,
             offsetY: 130,
             fontSize: "16px",
             formatter: function (seriesName, opts) {
@@ -160,7 +160,7 @@ const CircleChartManager = () => {
       },
 
       colors: ["#6077EC", "#FA5B3C", "#FF9658"],
-      labels: ["Collaborative", "Innovative", "Fast-Paced"],
+      labels: ["Collaborative ●", "Innovative ●", "Fast-Paced ●"],
     },
   });
 
@@ -413,9 +413,6 @@ const LineDashedChartManager = () => {
       {
         data: [45, 52, 38, 24, 33, 26, 21, 20, 6, 8, 15, 10],
       },
-      {
-        data: [35, 41, 62, 42, 13, 18, 29, 37, 36, 51, 32, 35],
-      },
     ],
     options: {
       chart: {
@@ -430,9 +427,9 @@ const LineDashedChartManager = () => {
         enabled: false,
       },
       stroke: {
-        width: [5, 3],
+        width: [5],
         curve: "straight",
-        dashArray: [0, 6],
+        dashArray: [0],
       },
       yaxis: {
         title: {
@@ -472,6 +469,9 @@ const LineDashedChartManager = () => {
           "Nov",
           "Dec",
         ],
+        title: {
+          text: "Months",
+        },
       },
       tooltip: {
         enabled: true,
@@ -502,7 +502,7 @@ const LineDashedChartManager = () => {
       grid: {
         borderColor: "#f1f1f1",
       },
-      colors: ["#FFBF00", "#B692F6"],
+      colors: ["#FFBF00"],
     },
   });
 

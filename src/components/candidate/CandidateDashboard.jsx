@@ -24,26 +24,26 @@ function CandidateDashboard() {
     {
       id: 1,
       name: "Morph & Mind",
+      avatar: "../../assets/Avatar2.png",
       email: "hi@siennahewitt.com",
       position: "Frontend Developer",
       status: "Submitted",
-      avatar: "../../assets/Avatar2.png",
     },
     {
       id: 2,
       name: "Ammar Foley",
       email: "ammarfoley@gmail.com",
+      avatar: "../../assets/Avatar3.png",
       position: "Product Manager",
       status: "Shortlisted",
-      avatar: "../../assets/Avatar3.png",
     },
     {
       id: 3,
       name: "Pippa Wilkinson",
       email: "pippa@pippaw.com",
+      avatar: "../../assets/Avatar4.png",
       position: "UX/UI Designer",
       status: "Active",
-      avatar: "../../assets/Avatar4.png",
     },
   ]);
 
