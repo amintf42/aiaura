@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import  { useEffect, useState } from 'react';
 
 const InstallPromptAlert = () => {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
@@ -33,15 +33,15 @@ const InstallPromptAlert = () => {
   if (!showPrompt) return null;
 
   return (
-    <div style={styles.container}>
-      <div style={styles.content}>
-        <span style={styles.message}>نصب اپلیکیشن AIAURA روی دستگاه شما؟</span>
-        <div style={styles.buttons}>
-          <button style={styles.installButton} onClick={handleInstallClick}>
-            نصب
+    <div className='fixed top-5 sm:right-5 max-sm:left-1/2 max-sm:-translate-x-1/2 z-50 bg-white rounded-xl border border-gray-100 py-4 px-5 sm:max-w-[350px] w-[300px] flex flex-col gap-3'>
+      <div className='flex flex-col gap-3'>
+        <span className='text-gray-800 text-sm font-normal '>would you like installition aiaura app?</span>
+        <div className='flex justify-between items-center'>
+          <button className='bg-blue-400 text-white text-sm cursor-pointer px-3 py-2 rounded-lg' onClick={handleInstallClick}>
+            install
           </button>
-          <button style={styles.cancelButton} onClick={handleCancelClick}>
-            ×
+          <button className='bg-gray-300 border border-gray-100 text-gray-800 text-sm px-3 py-2 cursor-pointer rounded-lg' onClick={handleCancelClick}>
+          cancle
           </button>
         </div>
       </div>
@@ -49,55 +49,6 @@ const InstallPromptAlert = () => {
   );
 };
 
-const styles = {
-  container: {
-    position: 'fixed',
-    bottom: 20,
-    right: 20,
-    zIndex: 1000,
-    backgroundColor: '#fff',
-    border: '1px solid #ccc',
-    borderRadius: '12px',
-    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-    padding: '16px 20px',
-    maxWidth: '300px',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '12px',
-    fontFamily: 'inherit',
-  },
-  content: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '12px',
-  },
-  message: {
-    fontSize: '16px',
-    fontWeight: '500',
-    direction: 'rtl',
-    textAlign: 'right',
-  },
-  buttons: {
-    display: 'flex',
-    justifyContent: 'flex-end',
-    gap: '8px',
-  },
-  installButton: {
-    backgroundColor: '#1976d2',
-    color: '#fff',
-    border: 'none',
-    padding: '6px 12px',
-    borderRadius: '6px',
-    cursor: 'pointer',
-  },
-  cancelButton: {
-    backgroundColor: '#eee',
-    color: '#333',
-    border: 'none',
-    padding: '6px 12px',
-    borderRadius: '6px',
-    cursor: 'pointer',
-  },
-};
+
 
 export default InstallPromptAlert;
