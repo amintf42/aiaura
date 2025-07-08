@@ -53,8 +53,8 @@ function Notfication() {
       {/*  */}
 
       <div className="w-full flex flex-col my-5">
-        {notficationsInfo.map((notficattion) => (
-          <div className="flex gap-5">
+        {notficationsInfo.map((notficattion,index) => (
+          <div className="flex gap-5" key={index}>
             <img src={Avatar} alt="" className="w-14 h-14" />
             <div className="border-b border-gray-200 w-full flex items-center justify-between py-4">
               <div className="flex flex-col gap-4">
