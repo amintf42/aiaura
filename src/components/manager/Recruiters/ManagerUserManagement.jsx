@@ -6,7 +6,7 @@ function ManagerUserManagement() {
     schedule: false,
     timeTracking: false,
     notes: false,
-    jobCosting: false,
+    // jobCosting: false,
     requests: false,
     jobs: false,
     reports: false,
@@ -51,15 +51,15 @@ function ManagerUserManagement() {
       ],
       selectedIndex: 0,
     },
-    {
-      id: "JobCosting",
-      label: "Job costing",
-      description:
-        "Show job profit by tracking revenue and costs from line items, labor, and expenses.",
-      p: "Turn on show pricing, timesheets, expenses, and jobs to give access to job costing.",
-      enabled: true,
-      selectedIndex: 0,
-    },
+    // {
+    //   id: "JobCosting",
+    //   label: "Job costing",
+    //   description:
+    //     "Show job profit by tracking revenue and costs from line items, labor, and expenses.",
+    //   p: "Turn on show pricing, timesheets, expenses, and jobs to give access to job costing.",
+    //   enabled: true,
+    //   selectedIndex: 0,
+    // },
     {
       id: "Requests",
       label: "Requests",
