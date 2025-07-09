@@ -81,7 +81,7 @@ const Header = () => {
             </svg>
           </button>
 
-          <div className="absolute top-16 sm:right-0 min-[370px]:left-0 min-[320px]:-left-5  z-50 ">
+          <div className="absolute top-16  min-sm:right-0 max-[370px]:-left-5  max-sm:min-[370px]:left-0  z-50 ">
 { showNotfications && <NotficationNav />}
           </div>
               </div>
