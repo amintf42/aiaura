@@ -66,7 +66,7 @@ const Dashboard = () => {
 
   return (
     <div className="lg:p-6">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex max-[480px]:flex-col max-[480px]:items-start gap-4 justify-between items-center mb-8">
         <div>
           <h1 className="text-2xl font-semibold text-gray-900">
             Welcome back, Olivia
@@ -76,7 +76,7 @@ const Dashboard = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex max-[480px]:justify-end justify-start w-full items-center gap-3">
           {/* input search */}
           {/* <div className="relative">
             <input
@@ -203,27 +203,27 @@ const Dashboard = () => {
                   <img
                     src={interview.avatar}
                     alt=""
-                    className="w-10 h-10 rounded-full"
+                    className="w-10 h-10 rounded-full max-[480px]:hidden"
                   />
                   <div>
-                    <p className="font-medium text-gray-900">
+                    <p className="font-medium text-gray-900 min-[480px]:text-lg text-[12px]">
                       {interview.name}
                     </p>
-                    <p className="text-sm text-gray-500">{interview.email}</p>
+                    <p className="text-sm text-gray-500 min-[480px]:text-sm text-[10px]">{interview.email}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="font-medium text-gray-900">
+                <div className="text-right ">
+                  <p className="font-medium text-gray-900 min-[480px]:text-lg text-[12px]">
                     {interview.position}
                   </p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-500 min-[480px]:text-sm text-[10px]">
                     {interview.date} at {interview.time}
                   </p>
                 </div>
               </div>
             ))}
 
-            <div className="px-5 py-4 flex items-center justify-between ">
+            <div className="px-5 py-4 flex items-center justify-between min-[480px]:text-md text-xs ">
               <div>
                 <p className="text-md font-semibold text-gray-900">
                   Page <span>1</span> of <span>4</span>
@@ -303,7 +303,7 @@ const Dashboard = () => {
         </div>
 
         <div className=" ">
-          <div className="px-5 py-3 grid md:grid-cols-7 grid-cols-6  border-b border-gray-200">
+          <div className="px-5 py-3 grid md:grid-cols-7 min-[480px]:grid-cols-6 grid-cols-4  border-b border-gray-200">
             <div className="flex gap-3 items-center md:col-span-3 col-span-2">
               <input
                 type="checkbox"
@@ -312,14 +312,14 @@ const Dashboard = () => {
               <h5 className="text-gray-500 font-semibold">candidate</h5>
             </div>
 
-            <div className="grid grid-cols-4 col-span-4 ">
+            <div className="grid min-[480px]:grid-cols-4 grid-cols-2 min-[480px]:col-span-4 col-span-2">
               <h5 className="text-gray-500 font-semibold  text-sm ">
                 Position Applied
               </h5>
-              <h5 className="text-gray-500 font-semibold  text-sm">
+              <h5 className="text-gray-500 font-semibold  text-sm max-[480px]:hidden">
                 Experience
               </h5>
-              <h5 className="text-gray-500 font-semibold  text-sm">AI Score</h5>{" "}
+              <h5 className="text-gray-500 font-semibold  text-sm max-[480px]:hidden">AI Score</h5>{" "}
               <h5 className="text-gray-500 font-semibold  text-sm">Status</h5>
             </div>
           </div>
@@ -327,7 +327,7 @@ const Dashboard = () => {
           {scheduledInterviews.map((interview) => (
             <div
               key={interview.id}
-              className="grid md:grid-cols-7 grid-cols-6  items-center p-4 border-b border-gray-200"
+              className="grid md:grid-cols-7 min-[480px]:grid-cols-6 grid-cols-4   items-center p-4 border-b border-gray-200"
             >
               {/* <input type="checkbox" className="rounded border-gray-300" /> */}
               <div className="flex items-center gap-3 md:col-span-3 col-span-2">
@@ -339,27 +339,27 @@ const Dashboard = () => {
                   className="w-10 h-10 rounded-full md:block hidden"
                 />
                 <div>
-                  <p className="font-medium text-gray-900">{interview.name}</p>
-                  <p className="text-sm text-gray-500">{interview.email}</p>
+                  <p className="font-medium min-[480px]:text-lg text-[12px] text-gray-900">{interview.name}</p>
+                  <p className="min-[480px]:text-sm text-[10px] text-gray-500">{interview.email}</p>
                 </div>
               </div>
               <div className="">
-                <p className="font-medium text-sm text-gray-500">
+                <p className="font-medium min-[480px]:text-sm text-[10px] text-gray-500"> 
                   {interview.position}
                 </p>
               </div>
-              <div className="">
+              <div className="max-[480px]:hidden">
                 <p className="font-medium text-sm text-gray-500">
                   {interview.experience}
                 </p>
               </div>{" "}
-              <div className="">
+              <div className="max-[480px]:hidden">
                 <p className="font-medium text-sm text-gray-500">
                   {interview.score}
                 </p>
               </div>{" "}
               <div className=" w-full flex items-center md:justify-between md:gap-0 gap-4 sm:mr-3">
-                <span className="font-medium  text-center md:text-[12px] text-[10px] bg-green-100 border border-green-400 md:py-2 py-1 md:px-3 px-2 rounded-md text-green-600">
+                <span className="font-medium  text-center md:text-[12px] min-[480px]:text-[10px] text-[8px] bg-green-100 border border-green-400 md:py-2 py-1 md:px-3 px-2 rounded-md text-green-600">
                   {interview.status}
                 </span>
                 <span className="text-gray-600 cursor-pointer md:text-xl text-md font-bold ">
@@ -371,7 +371,7 @@ const Dashboard = () => {
 
           <div className="px-5 py-4 flex items-center justify-between ">
             <div>
-              <p className="text-md font-semibold text-gray-900">
+              <p className="min-[480px]:text-md text-xs font-semibold text-gray-900">
                 Page <span>1</span> of <span>4</span>
               </p>
             </div>
