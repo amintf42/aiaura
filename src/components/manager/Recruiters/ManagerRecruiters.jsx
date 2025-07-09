@@ -194,26 +194,33 @@ const ManagerRecruiters = () => {
         </div>
 
         <div className=" ">
-          <div className="px-5 py-3 grid md:grid-cols-8 sm:grid-cols-5 grid-cols-4  border-b border-gray-200">
-            <div className="flex gap-3 items-center md:col-span-3 col-span-2">
+          <div className="px-5 py-3 grid md:grid-cols-8 sm:grid-cols-6 grid-cols-4  border-b border-gray-200">
+            <div className="flex gap-3 items-center sm:col-span-2 col-span-2">
               <input
                 type="checkbox"
                 className="rounded border-gray-300 text-sm cursor-pointer"
               />
-              <h5 className="text-gray-500 font-semibold"> Candidate</h5>
+              <h5 className="text-gray-500 font-semibold"> Recruiter Name</h5>
             </div>
 
-            <div className="grid md:grid-cols-5 sm:grid-cols-4 grid-cols-1 md:col-span-5 sm:col-span-3 col-span-2 ">
-              <h5 className="text-gray-500 font-semibold sm:block hidden  md:text-sm text-xs ">
-                Experience
+            <div className="grid md:grid-cols-6 sm:grid-cols-4 grid-cols-2 md:col-span-6 sm:col-span-4 col-span-2 items-center ">
+             
+              <h5 className="text-gray-500 font-semibold   md:text-sm text-xs ">
+                Job managed
               </h5>
-              <h5 className="text-gray-500 font-semibold   md:text-sm text-xs">
-                Job Applied
+                <h5 className="text-gray-500 font-semibold   md:text-sm text-xs max-sm:hidden">
+               Avg.time-to-fill
+              </h5> 
+               <h5 className="text-gray-500 font-semibold   md:text-sm text-xs max-sm:hidden">
+                Engagement Rate
               </h5>
-              <h5 className="text-gray-500 font-semibold md:block hidden  md:text-sm text-xs">
+              <h5 className="text-gray-500 font-semibold   md:text-sm text-xs max-sm:hidden">
+               Offer Acceptance Rate
+              </h5>
+              <h5 className="text-gray-500 font-semibold md:block hidden  md:text-sm text-xs max-sm:hidden">
                 AI Score
               </h5>
-              <h5 className="text-gray-500 font-semibold sm:block hidden  md:text-sm text-xs">
+              <h5 className="text-gray-500 font-semibold   md:text-sm text-xs">
                 Status
               </h5>
             </div>
@@ -222,10 +229,10 @@ const ManagerRecruiters = () => {
           {scheduledInterviews.map((interview) => (
             <div
               key={interview.id}
-              className="grid md:grid-cols-8 sm:grid-cols-5 grid-cols-4  items-center p-4 border-b border-gray-200"
+              className="grid md:grid-cols-8 sm:grid-cols-6 grid-cols-4  items-center p-4 border-b border-gray-200"
             >
               {/* <input type="checkbox" className="rounded border-gray-300" /> */}
-              <div className="flex items-center gap-3 md:col-span-3 col-span-2">
+              <div className="flex items-center gap-3 col-span-2">
                 <input
                   type="checkbox"
                   className="rounded border-gray-300 sm:block hidden"
@@ -249,6 +256,15 @@ const ManagerRecruiters = () => {
                   {interview.experience}
                 </p>
               </div>
+                  <div className="sm:block hidden">
+                <p className="font-medium md:text-sm text-xs text-gray-500">
+                  {interview.experience}
+                </p>
+              </div>    <div className="sm:block hidden">
+                <p className="font-medium md:text-sm text-xs text-gray-500">
+                  {interview.experience}
+                </p>
+              </div>
               <div className="">
                 <p className="font-medium md:text-sm text-xs text-gray-500">
                   {interview.jobApplied}
@@ -258,8 +274,8 @@ const ManagerRecruiters = () => {
                 <p className="font-medium md:text-sm text-xs text-gray-500">
                   {interview.aiScore}
                 </p>
-              </div>{" "}
-              <div className="sm:flex  hidden justify-between items-center w-full ">
+              </div>
+              <div className="flex  justify-between items-center w-full ">
                 <span
                   className={`  text-center text-[12px] ${
                     interview.status === "shortlisted"
